@@ -1,7 +1,9 @@
 Deploying the Server:
 
-TODO increase page cache
-TODO stop using the default nginx config!
+* TODO increase page cache
+* TODO Setup rolling logs
+* TODO stop using the default nginx config!
+* TODO Backups should be sent to S3
 
 See [this Digital Ocean guide for more information](https://www.digitalocean.com/community/tutorials/how-to-deploy-a-meteor-js-application-on-ubuntu-14-04-with-nginx).
 
@@ -29,6 +31,47 @@ vi /etv/init/discoverwhatrocks.conf
 # See the Upstart section for content
 ```
 
+## Deploying
+
+On local
+```
+meteor build .
+```
+Move file to `/home/discoverwhatrocks`
+```
+cd /home/discoverwhatrocks
+tar -zxf Discover-What-Rocks.tar.gz
+apt-get install g++ make
+cd /home/discoverwhatrocks/bundle/programs/server
+npm install
+chown discoverwhatrocks:discoverwhatrocks /home/discoverwhatrocks -R
+cd /home/discoverwhatrocks/bundle/programs/server/
+npm install bcrypt
+cp -r /home/discoverwhatrocks/bundle/programs/server/node_modules/bcrypt/ /home/discoverwhatrocks/bundle/programs/server/npm/npm-bcrypt/node_modules/
+start discoverwhatrocks
+```
+
+
+## Redeploying
+
+On local
+```
+meteor build .
+```
+
+Move file to `/home/discoverwhatrocks`
+```
+cd /home/discoverwhatrocks
+tar -zxf Discover-What-Rocks.tar.gz
+cd bundle/programs/server
+npm install
+cd ../../..
+chown discoverwhatrocks:discoverwhatrocks /home/discoverwhatrocks/ -R
+cd /home/discoverwhatrocks/bundle/programs/server/
+npm install bcrypt
+cp -r /home/discoverwhatrocks/bundle/programs/server/node_modules/bcrypt/ /home/discoverwhatrocks/bundle/programs/server/npm/npm-bcrypt/node_modules/
+restart discoverwhatrocks
+```
 
 ## Default
 
